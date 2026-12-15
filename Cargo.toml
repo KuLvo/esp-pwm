@@ -1,0 +1,31 @@
+[workspace]
+
+[package]
+name = "fan-ble"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+esp-hal = { version = "=1.0.0", features = ["esp32c3", "unstable"] }
+esp-bootloader-esp-idf = { version = "0.4.0", features = ["esp32c3"] }
+esp-rtos = { version = "0.2.0", features = ["esp32c3", "embassy", "esp-radio"] }
+esp-radio = { version = "0.17.0", features = ["esp32c3", "ble", "unstable"] }
+esp-backtrace = { version = "0.18.1", features = ["esp32c3", "panic-handler", "println"] }
+esp-println = { version = "0.16.1", features = ["esp32c3", "log-04"] }
+esp-alloc = "0.9.0"
+embassy-executor = "0.9.1"
+embassy-futures = "0.1.2"
+embassy-time = "0.5.0"
+embassy-sync = "0.7.2"
+trouble-host = { version = "0.5.0", features = ["default-packet-pool-mtu-128"] }
+bt-hci = "0.6.0"
+static_cell = "2.1.1"
+log = "0.4"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+debug = false
+
+[profile.dev]
+opt-level = "s"
