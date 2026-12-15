@@ -9,7 +9,11 @@ edition = "2021"
 esp-hal = { version = "=1.0.0", features = ["esp32c3", "unstable"] }
 esp-bootloader-esp-idf = { version = "0.4.0", features = ["esp32c3"] }
 esp-rtos = { version = "0.2.0", features = ["esp32c3", "embassy", "esp-radio"] }
-esp-radio = { version = "0.17.0", features = ["esp32c3", "ble", "unstable"] }
+esp-radio = { version = "0.17.0", features = ["esp32c3", "ble", "wifi", "coex", "unstable"] }
+esp-storage = { version = "0.8.0", features = ["esp32c3"] }
+embassy-net = { version = "0.7.1", features = ["tcp", "dhcpv4", "medium-ethernet", "proto-ipv4"] }
+pceio-protocol = { path = "../crates/pceio-protocol", default-features = false }
+cobs = { version = "0.3.0", default-features = false }
 esp-backtrace = { version = "0.18.1", features = ["esp32c3", "panic-handler", "println"] }
 esp-println = { version = "0.16.1", features = ["esp32c3", "log-04"] }
 esp-alloc = "0.9.0"
@@ -17,6 +21,9 @@ embassy-executor = "0.9.1"
 embassy-futures = "0.1.2"
 embassy-time = "0.5.0"
 embassy-sync = "0.7.2"
+embedded-storage = "0.3.2"
+embedded-io-async = "0.6.1"
+heapless = "0.8.0"
 trouble-host = { version = "0.5.0", features = ["default-packet-pool-mtu-128"] }
 bt-hci = "0.6.0"
 static_cell = "2.1.1"
