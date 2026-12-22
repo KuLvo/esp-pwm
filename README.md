@@ -99,7 +99,16 @@ espflash flash --port COM5 --partition-table partitions-ota.csv target/riscv32im
 espflash save-image --chip esp32c3 target/riscv32imc-unknown-none-elf/release/fan-ble fan-ble.bin
 ```
 
-### 4.2 Windows 控制脚本（`fan_control.py`）
+### 4.2 纯 Rust 桌面上位机（`fan-gui`）
+
+基于 `eframe/egui` + `btleplug` + `tokio` 实现的纯 Rust Apple 风格桌面客户端，支持蓝牙实时调速（物理弹簧滑块、4 档预设）、深浅色主题切换、BLE 配网（可选 NVS 持久化）、STA/AP 模式切换与 `.bin` 固件 TCP OTA 推送：
+
+```powershell
+cd fan-ble/fan-gui
+cargo run --release
+```
+
+### 4.3 Windows 命令行控制脚本（`fan_control.py`）
 
 依赖：`pip install bleak`
 
